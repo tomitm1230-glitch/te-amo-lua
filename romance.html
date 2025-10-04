@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te amo con toda mi vida, Lua 💖</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden; /* Horizontal no scroll */
+    background: linear-gradient(120deg, #ffe6f0, #ffd6e8, #ffe6f0);
+    background-size: 600% 600%;
+    animation: gradientBG 20s ease infinite;
+    position: relative;
+    cursor: default;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+h1 {
+    text-align: center;
+    font-size: 50px;
+    color: #ff0066;
+    text-shadow: 3px 3px 15px #ff99cc;
+    margin-top: 20px;
+    animation: brillar 2s infinite alternate;
+}
+
+@keyframes brillar {
+    0% { text-shadow: 2px 2px 10px #ff99cc, 0 0 20px #ff66b2; }
+    50% { text-shadow: 2px 2px 20px #ff99cc, 0 0 30px #ff3399; }
+    100% { text-shadow: 2px 2px 10px #ff99cc, 0 0 20px #ff66b2; }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 100px; /* espacio para scroll */
+}
+
+img {
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255,0,102,0.5);
+    cursor: pointer;
+    transition: transform 0.7s, box-shadow 0.5s;
+}
+
+img:hover {
+    animation: imgShake 0.7s;
+}
+@keyframes imgShake {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.05) rotate(-2deg); }
+    50% { transform: scale(1.1) rotate(2deg); }
+    75% { transform: scale(1.05) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 22px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ff66b2;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255,0,102,0.4);
+    transition: transform 0.5s, box-shadow 0.3s, background-color 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 10px 35px rgba(255,0,102,0.7);
+    background-color: #ff3399;
+}
+
+#mensaje {
+    margin-top: 15px;
+    font-size: 28px;
+    color: #ff0066;
+    text-shadow: 1px 1px 5px #ff99cc;
+    display: none;
+    text-align: center;
+}
+
+.corazon, .emoji-flotante, .destello {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+}
+
+.corazon {
+    font-size: 24px;
+    color: #ff3399;
+    opacity: 0.7;
+    animation: caer linear infinite;
+    z-index: 0;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-50px); opacity:0; }
+    50% { opacity:1; }
+    100% { transform: translateY(100vh); opacity:0; }
+}
+
+.emoji-flotante {
+    font-size: 24px;
+    opacity: 0.8;
+    animation: floaty 4s ease-in-out infinite;
+    z-index: 1;
+    transition: transform 0.5s;
+}
+.emoji-flotante:hover { transform: scale(1.5) rotate(15deg); }
+
+@keyframes floaty {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.destello {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    animation: brillarParticulas 3s linear infinite;
+    z-index: 1;
+}
+
+@keyframes brillarParticulas {
+    0% {opacity:0; transform: scale(0);}
+    50% {opacity:1; transform: scale(1.5);}
+    100% {opacity:0; transform: scale(0);}
+}
+</style>
+</head>
+<body>
+<h1>Te amo con toda mi vida, Lua 💖</h1>
+<div class="container">
+    <img src="luayyo.jpg" alt="Foto linda" id="imagen">
+    <button id="botonPrincipal">Hazme clic 💌</button>
+    <div id="mensaje">¡Eres lo más hermoso de mi vida y te amo con todo mi corazón, Lua! 💕</div>
+</div>
+
+<audio id="musica" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sweet.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Corazones
+function crearCorazones(cantidad){
+    for(let i=0;i<cantidad;i++){
+        const c=document.createElement('div');
+        c.className='corazon';
+        c.innerText='💖';
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.fontSize=(20+Math.random()*30)+'px';
+        c.style.animationDuration=(5+Math.random()*5)+'s';
+        document.body.appendChild(c);
+        setInterval(()=>{ 
+            const top=c.getBoundingClientRect().top;
+            if(top>window.innerHeight){
+                c.style.top='-50px';
+                c.style.left=Math.random()*window.innerWidth+'px';
+            }
+        },100);
+    }
+}
+crearCorazones(60);
+
+// Emojis
+function crearEmojis(cantidad){
+    const lista=['💖','🌹','✨','💌','💘','💝','😍','🌸'];
+    for(let i=0;i<cantidad;i++){
+        const e=document.createElement('div');
+        e.className='emoji-flotante';
+        e.innerText=lista[Math.floor(Math.random()*lista.length)];
+        e.style.left=Math.random()*window.innerWidth+'px';
+        e.style.top=Math.random()*window.innerHeight/2+'px';
+        e.style.fontSize=(18+Math.random()*20)+'px';
+        document.body.appendChild(e);
+    }
+}
+crearEmojis(50);
+
+// Destellos
+function crearDestellos(cantidad){
+    for(let i=0;i<cantidad;i++){
+        const d=document.createElement('div');
+        d.className='destello';
+        d.style.left=Math.random()*window.innerWidth+'px';
+        d.style.top=Math.random()*window.innerHeight+'px';
+        d.style.width=(5+Math.random()*10)+'px';
+        d.style.height=(5+Math.random()*10)+'px';
+        d.style.animationDuration=(2+Math.random()*3)+'s';
+        document.body.appendChild(d);
+    }
+}
+crearDestellos(50);
+
+// Botón
+const boton=document.getElementById('botonPrincipal');
+const mensaje=document.getElementById('mensaje');
+const musica=document.getElementById('musica');
+boton.addEventListener('click',()=>{
+    // Botón cae y regresa
+    boton.style.transition='transform 1s ease, opacity 1s ease';
+    boton.style.transform='translateY(800px) rotate(720deg)';
+    boton.style.opacity=0;
+    setTimeout(()=>{
+        boton.style.transform='translateY(0)';
+        boton.style.opacity=1;
+    },1500);
+
+    // Mensaje instantáneo
+    mensaje.style.display='block';
+
+    // Música y sonido
+    musica.volume=0.2;
+    musica.play();
+    new Audio('https://www.soundjay.com/button/sounds/button-16.mp3').play();
+});
+
+// Corazones siguen el mouse
+document.addEventListener('mousemove', e=>{
+    const c=document.createElement('div');
+    c.className='corazon';
+    c.innerText='💖';
+    c.style.left=e.pageX+'px';
+    c.style.top=e.pageY+'px';
+    c.style.fontSize=(10+Math.random()*15)+'px';
+    c.style.animationDuration='2s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+});
+
+// Doble clic genera más emojis
+document.addEventListener('dblclick', e=>{
+    for(let i=0;i<20;i++){
+        const c=document.createElement('div');
+        c.className='emoji-flotante';
+        const lista=['💖','🌹','✨','💌','💘','💝','😍','🌸'];
+        c.innerText=lista[Math.floor(Math.random()*lista.length)];
+        c.style.left=(e.pageX+Math.random()*100-50)+'px';
+        c.style.top=(e.pageY+Math.random()*100-50)+'px';
+        c.style.fontSize=(15+Math.random()*25)+'px';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+});
+</script>
+</body>
+</html>
